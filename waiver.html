@@ -7,7 +7,13 @@
 <meta name="description" content="Release of Liability & Service Agreement for Bluff Road Bike Co, Greenwood, Indiana. Read and sign electronically before dropping off your bike.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.bluffroadbikeco.com/waiver">
+<meta name="theme-color" content="#021328">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Homemade+Apple&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XMMHBSPBHL"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -16,118 +22,163 @@
   gtag('config', 'G-XMMHBSPBHL');
 </script>
 <style>
-  :root {
-    --blue: #021328; --blue-mid: #021f45; --gold: #E9BD37; --cream: #F5F0E4;
-    --crimson: #A70D37; --offwhite: #faf7f0; --ink: #1b2433; --muted: #5b6472; --line: #ddd5c3;
-  }
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--offwhite); font-family: 'Barlow', sans-serif; color: var(--ink); line-height: 1.55; }
-  a { color: var(--crimson); }
+  /* Waiver page — builds on style.css (nav, footer, buttons, tokens). Everything below is scoped to this page. */
+  body { background: var(--concrete); }
+  .w-hero { background: var(--navy); color: var(--chalk); padding: clamp(48px, 7vw, 88px) 0 clamp(120px, 14vw, 170px); }
+  .w-hero h1 { font-size: clamp(56px, 8.4vw, 116px); color: #F5F0E4; max-width: 15ch; }
+  .w-hero .lede { color: var(--chalk); margin-top: 20px; max-width: 54ch; }
+  .w-facts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 28px; font-family: var(--cond); font-size: 17px; color: var(--chalk-dim); }
+  .w-facts b { font-family: var(--display); font-weight: 400; font-size: 28px; color: var(--gold); margin-right: 8px; letter-spacing: .02em; }
 
-  nav { position: sticky; top: 0; z-index: 50; background: var(--blue); height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 2px solid var(--crimson); }
-  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; color: var(--cream); text-decoration: none; }
-  .nav-logo span { color: var(--gold); }
-  .nav-back { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: rgba(245,240,228,.75); text-decoration: none; }
-  .nav-back:hover { color: var(--gold); }
+  .w-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 48px; justify-content: center; margin-top: clamp(-130px, -11vw, -84px); padding-bottom: 96px; }
+  .rail { position: sticky; top: 100px; align-self: start; padding-top: 140px; }
+  .rail ol { list-style: none; counter-reset: r; border-left: 2px solid rgba(2,19,40,.14); }
+  .rail li { counter-increment: r; }
+  .rail a { display: flex; gap: 12px; align-items: baseline; padding: 10px 0 10px 18px; margin-left: -2px; border-left: 2px solid transparent; font-family: var(--cond); font-weight: 600; font-size: 17px; line-height: 1.25; color: var(--ink-soft); text-decoration: none; }
+  .rail a::before { content: counter(r); font-family: var(--display); font-weight: 400; font-size: 22px; color: var(--crimson); min-width: 14px; }
+  .rail a:hover { color: var(--ink); border-left-color: var(--gold); }
+  .rail p { margin-top: 22px; font-size: 15px; color: var(--ink-soft); }
+  .rail p a { display: inline; padding: 0; border: 0; margin: 0; font: inherit; color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
+  .rail p a::before { content: none; }
+  @media (max-width: 1080px) { .w-layout { grid-template-columns: minmax(0, 820px); } .rail { display: none; } }
 
-  .doc { max-width: 820px; margin: 36px auto 80px; padding: 0 18px; }
-  .paper { background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--blue); box-shadow: 0 10px 30px rgba(2,19,40,.07); padding: 44px 52px; }
-  @media (max-width: 640px) { .paper { padding: 28px 20px; } }
+  .doc { min-width: 0; }
+  .paper { position: relative; background: #fff; border-radius: 4px; padding: 56px 60px 48px; box-shadow: 0 1px 0 rgba(2,19,40,.08), 0 24px 48px -24px rgba(2,19,40,.35); border-top: 6px solid var(--crimson); }
+  @media (max-width: 640px) { .w-layout { padding-left: 12px; padding-right: 12px; } .paper { padding: 32px 22px 28px; } }
 
-  .letterhead { display: flex; align-items: center; gap: 18px; padding-bottom: 20px; border-bottom: 2px solid var(--blue); }
-  .letterhead img { width: 74px; height: 74px; object-fit: contain; }
-  .lh-name { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 2px; color: var(--blue); line-height: 1; }
-  .lh-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
-  h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; letter-spacing: 1.5px; color: var(--blue); margin: 26px 0 4px; text-align: center; }
-  .meta { text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-  .notice { margin: 22px 0 6px; padding: 14px 18px; background: #fbf3dc; border-left: 4px solid var(--gold); font-size: 15px; }
+  .letterhead { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 22px; border-bottom: 2px solid var(--navy); }
+  .letterhead > div { order: -1; }
+  .letterhead img { width: 64px; height: 64px; }
+  .lh-name { font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: .03em; color: var(--navy); }
+  .lh-sub { font-family: var(--cond); font-size: 16px; color: var(--ink-soft); margin-top: 4px; }
+  .doc-title { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.4vw, 48px); line-height: 1; color: var(--navy); margin: 30px 0 8px; text-wrap: balance; }
+  .meta { font-family: var(--cond); font-size: 16px; color: var(--ink-soft); }
+
+  .notice { margin: 26px 0 8px; padding: 18px 20px; background: #FBF4DD; border-left: 4px solid var(--gold); border-radius: 0 3px 3px 0; font-size: 16px; line-height: 1.55; }
   .notice strong { color: var(--crimson); }
 
-  .terms { margin-top: 18px; }
-  .clause { padding: 16px 0; border-bottom: 1px solid #eee7d8; }
-  .clause h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 1px; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
-  .clause p { font-size: 15.5px; }
-  .clause p + p { margin-top: 8px; }
+  .terms { margin-top: 12px; }
+  .doc .clause { display: grid; grid-template-columns: 1fr; padding: 22px 0; border-bottom: 1px solid #ECE6D8; }
+  .doc .clause h2 { font-family: var(--cond); font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: 0; text-wrap: initial; color: var(--navy); margin-bottom: 8px; }
+  .doc .clause p { font-size: 16px; line-height: 1.65; color: #26303f; max-width: 68ch; }
+  .doc .clause p + p { margin-top: 10px; }
   .caps { font-weight: 600; }
-  .initial-row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 10px; }
-  .initial-row label { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--crimson); font-weight: 600; }
-  .initial-row input { width: 78px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; border: none; border-bottom: 2px solid var(--blue); background: #fdfbf5; padding: 4px; }
+  .initial-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 14px; }
+  .initial-row label { font-family: var(--cond); font-weight: 700; font-size: 16px; color: var(--crimson); }
+  .initial-row input { width: 92px; height: 46px; text-align: center; font-family: var(--display); font-size: 26px; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); background: #FBF4DD; border: 0; border-bottom: 2px solid var(--navy); border-radius: 3px 3px 0 0; }
+  .initial-row input:focus { outline: none; box-shadow: 0 0 0 3px rgba(233,189,55,.6); }
 
-  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 1.5px; color: var(--blue); margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--blue); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .section-title { font-family: var(--display); font-size: 36px; line-height: 1; color: var(--navy); margin: 44px 0 18px; padding-top: 22px; border-top: 2px solid var(--navy); scroll-margin-top: 90px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
   .grid .full { grid-column: 1 / -1; }
   @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-  .field label { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  .field label .req { color: var(--crimson); }
-  .field input, .field select, .field textarea { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #cfc6b2; border-radius: 4px; background: #fff; color: var(--ink); }
-  .field textarea { min-height: 76px; resize: vertical; }
-  .field input:focus, .field select:focus, .field textarea:focus, .initial-row input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
-  .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .doc .field label { display: block; font-family: var(--cond); font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
+  .doc .field label .req { color: var(--crimson); }
+  .doc .field input, .doc .field select, .doc .field textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; color: var(--ink); background: #fff; border: 1.5px solid rgba(2,19,40,.22); border-radius: 3px; }
+  .doc .field select { -webkit-appearance: none; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23021328' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 36px; }
+  .doc .field textarea { min-height: 96px; resize: vertical; }
+  .doc .field input:focus, .doc .field select:focus, .doc .field textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(233,189,55,.55); }
+  .hint { font-size: 14px; color: var(--ink-soft); margin-top: 5px; }
 
-  .check { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; background: #fdfbf5; margin-top: 10px; font-size: 15px; cursor: pointer; }
-  .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--crimson); flex-shrink: 0; }
-
-  .guardian { display: none; margin-top: 14px; padding: 16px; border: 1px dashed var(--crimson); border-radius: 4px; }
+  .check { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin-top: 12px; border: 1.5px solid rgba(2,19,40,.14); border-radius: 3px; background: #FAF8F3; font-size: 16px; line-height: 1.5; cursor: pointer; transition: border-color .15s, background .15s; }
+  .check:hover { border-color: rgba(2,19,40,.3); }
+  .check:has(input:checked) { border-color: var(--navy); background: #F5F0E4; }
+  .check input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--navy); flex-shrink: 0; }
+  .guardian { display: none; margin-top: 14px; padding: 18px; border: 1.5px dashed var(--crimson); border-radius: 3px; }
   .guardian.show { display: block; }
 
-  .sig-wrap { margin-top: 6px; border: 1px solid #cfc6b2; border-radius: 4px; background: #fff; position: relative; }
-  .sig-wrap canvas { display: block; width: 100%; height: 180px; touch-action: none; cursor: crosshair; }
-  .sig-line { position: absolute; left: 22px; right: 22px; bottom: 42px; border-bottom: 1px solid #b9b09c; pointer-events: none; }
-  .sig-x { position: absolute; left: 22px; bottom: 46px; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #b9b09c; pointer-events: none; }
-  .sig-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #b9b09c; font-size: 15px; pointer-events: none; padding-bottom: 30px; }
-  .sig-tools { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-top: 1px solid #eee7d8; font-size: 13px; color: var(--muted); }
-  .sig-tools button { background: none; border: none; color: var(--crimson); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
-  .typed-preview { font-family: 'Homemade Apple', cursive; font-size: 22px; color: var(--blue); min-height: 34px; margin-top: 6px; }
+  .sig-wrap { position: relative; margin-top: 2px; border: 1.5px solid rgba(2,19,40,.22); border-radius: 3px; background: #FAF8F3; }
+  .sig-wrap canvas { display: block; width: 100%; height: 190px; touch-action: none; cursor: crosshair; }
+  .sig-line { position: absolute; left: 24px; right: 24px; bottom: 46px; border-bottom: 1.5px solid #B8AE96; pointer-events: none; }
+  .sig-x { position: absolute; left: 24px; bottom: 50px; font-family: var(--display); font-size: 26px; color: var(--crimson); opacity: .6; pointer-events: none; }
+  .sig-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 34px; font-family: var(--cond); font-size: 18px; color: #A69C85; pointer-events: none; }
+  .sig-tools { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-top: 1px solid #ECE6D8; background: #fff; font-family: var(--cond); font-size: 15px; color: var(--ink-soft); border-radius: 0 0 3px 3px; }
+  .sig-tools button { background: none; border: 0; padding: 4px 0; font-family: var(--cond); font-weight: 700; font-size: 15px; color: var(--crimson); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .typed-preview { font-family: 'Homemade Apple', cursive; font-size: 24px; color: var(--navy); min-height: 40px; margin-top: 10px; }
 
-  .submit-row { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .btn { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 3px; text-transform: uppercase; background: var(--crimson); color: #fff; border: none; padding: 16px 40px; border-radius: 3px; cursor: pointer; transition: background .2s, opacity .2s; }
-  .btn:hover { background: #8a0b2e; }
+  .submit-row { margin-top: 32px; padding-top: 26px; border-top: 2px solid var(--navy); display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+  .submit-row .btn { width: 100%; padding: 18px 28px; font-size: 20px; }
   .btn:disabled { opacity: .55; cursor: wait; }
-  .btn.secondary { background: var(--blue); }
-  .error { display: none; color: var(--crimson); font-weight: 600; text-align: center; font-size: 15px; }
+  .error { display: none; padding: 12px 16px; border-left: 4px solid var(--crimson); background: #FBEAEE; color: var(--crimson); font-weight: 600; font-size: 15px; }
   .error.show { display: block; }
-  .legal-foot { font-size: 12.5px; color: var(--muted); text-align: center; max-width: 560px; }
+  .legal-foot { font-size: 14px; color: var(--ink-soft); text-align: center; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-  .done { display: none; text-align: center; padding: 20px 0 6px; }
+  .done { display: none; text-align: center; padding: 34px 0 8px; scroll-margin-top: 120px; }
   .done.show { display: block; }
-  .done .check-badge { width: 70px; height: 70px; border-radius: 50%; background: var(--blue); color: var(--gold); display: inline-flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 12px; }
-  .done h2 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1.5px; color: var(--blue); font-weight: 400; }
-  .ref { display: inline-block; margin: 12px 0; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; letter-spacing: 2px; padding: 8px 18px; border: 2px dashed var(--blue); }
-  .done p { max-width: 520px; margin: 8px auto; }
-  .done .actions { margin-top: 18px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-  footer { text-align: center; padding: 30px 16px; background: var(--blue); color: rgba(245,240,228,.6); font-size: 13px; }
-  footer strong { color: var(--cream); font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; font-size: 18px; font-weight: 400; display: block; }
+  .done .check-badge { display: inline-grid; place-items: center; width: 76px; height: 76px; margin-bottom: 16px; border-radius: 50%; background: var(--navy); color: var(--gold); font-size: 38px; }
+  .doc .done h2 { font-family: var(--display); font-weight: 400; font-size: 52px; line-height: 1; color: var(--navy); }
+  .ref { display: inline-block; margin: 16px 0 8px; padding: 10px 20px; font-family: var(--display); font-size: 28px; letter-spacing: .08em; color: var(--crimson); background: var(--manila); border-radius: 2px; }
+  .done p { max-width: 50ch; margin: 10px auto; color: var(--ink-soft); }
+  .done p strong { color: var(--ink); }
+  .done .actions { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
   @media print {
-    nav, footer, .submit-row, .sig-tools button, .done .actions { display: none !important; }
+    .nav, .drawer, .w-hero, .rail, .footer, .submit-row, .sig-tools button, .done .actions, .skip { display: none !important; }
     body { background: #fff; }
-    .doc { margin: 0; max-width: none; }
-    .paper { border: none; box-shadow: none; padding: 0; }
+    .w-layout { display: block; margin: 0; padding: 0; }
+    .paper { box-shadow: none; border: 0; padding: 0; }
   }
 </style>
 <script src="config.js"></script>
 </head>
 <body>
 
-<nav>
-  <a class="nav-logo" href="/">THE <span>BLUFF</span></a>
-  <a class="nav-back" href="/">&larr; Home</a>
-</nav>
+<a class="skip" href="#waiver-form-area">Skip to the waiver</a>
 
-<main class="doc">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Bluff Road Bike Co home"><img src="bison.png" alt="" width="22" height="50"><span>Bluff Road Bike Co</span></a>
+    <ul class="nav-links">
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a class="btn btn-gold" href="https://calendly.com/bluffroadbikeco" target="_blank" rel="noopener">Book a drop-off</a></li>
+    </ul>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="Mobile">
+    <a href="/#services">Services</a>
+    <a href="/#how">How it works</a>
+    <a href="about.html">About</a>
+    <a href="/#contact">Contact</a>
+    <a class="btn btn-gold" href="https://calendly.com/bluffroadbikeco" target="_blank" rel="noopener">Book a drop-off</a>
+  </nav>
+</header>
+
+<section class="w-hero">
+  <div class="wrap">
+    <h1>Sign the service waiver</h1>
+    <p class="lede">Every bike needs a signed waiver before drop-off. Read the agreement, initial three sections, and sign at the bottom. A signed PDF copy is emailed to you.</p>
+    <div class="w-facts"><span><b>3</b>sections to initial</span><span><b>1</b>signature</span><span><b>PDF</b>copy sent by email</span></div>
+  </div>
+</section>
+
+<div class="wrap w-layout">
+  <aside class="rail" aria-label="Waiver steps">
+    <ol>
+      <li><a href="#terms">Read and initial</a></li>
+      <li><a href="#info">Your information</a></li>
+      <li><a href="#sign">Agree and sign</a></li>
+    </ol>
+    <p>Questions about the waiver? Text <a href="sms:+13177217339">(317) 721-7339</a>.</p>
+  </aside>
+
+<main class="doc" id="main">
   <div class="paper">
     <div class="letterhead">
-      <img src="bison-circle.png" alt="Bluff Road Bike Co">
+      <img src="bison-circle.png" alt="" width="64" height="64">
       <div>
         <div class="lh-name">Bluff Road Bike Co LLC</div>
-        <div class="lh-sub">Bicycle Service &middot; Greenwood, Indiana</div>
+        <div class="lh-sub">Bicycle service in Greenwood, Indiana</div>
       </div>
     </div>
 
-    <h1>Release of Liability &amp; Service Agreement</h1>
-    <div class="meta">Version <span id="ver"></span> &middot; Effective <span id="eff"></span></div>
+    <h2 class="doc-title">Release of Liability &amp; Service Agreement</h2>
+    <div class="meta">Version <span id="ver"></span>, effective <span id="eff"></span></div>
 
     <div id="waiver-form-area">
     <div class="notice">
@@ -205,7 +256,7 @@
     <form id="waiver-form" novalidate>
       <div class="hp" aria-hidden="true"><label>Leave blank <input name="company" tabindex="-1" autocomplete="off"></label></div>
 
-      <div class="section-title">Customer Information</div>
+      <h3 class="section-title" id="info">Your information</h3>
       <div class="grid">
         <div class="field full"><label for="name">Full legal name <span class="req">*</span></label><input id="name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required><div class="hint">Your signed copy is emailed here.</div></div>
@@ -242,7 +293,7 @@
         </div>
       </div>
 
-      <div class="section-title">Agreement &amp; Signature</div>
+      <h3 class="section-title" id="sign">Agree and sign</h3>
       <label class="check"><input type="checkbox" id="agreeRead" required> <span>I have read this entire Release of Liability &amp; Service Agreement, I understand that I am giving up substantial legal rights, and I sign it voluntarily.</span></label>
       <label class="check"><input type="checkbox" id="agreeEsign" required> <span>I consent to sign electronically and to receive this agreement and related records electronically.</span></label>
 
@@ -265,7 +316,7 @@
 
       <div class="submit-row">
         <div class="error" id="err"></div>
-        <button class="btn" type="submit" id="submitBtn">Sign Agreement</button>
+        <button class="btn btn-ink" type="submit" id="submitBtn">Sign agreement</button>
         <div class="legal-foot">Signed <span id="nowStamp"></span>. A record of your signature, the date and time, and the exact agreement text is kept with your service record.</div>
       </div>
     </form>
@@ -273,21 +324,38 @@
 
     <div class="done" id="done">
       <div class="check-badge">&#10003;</div>
-      <h2>Agreement Signed</h2>
+      <h2>Agreement signed</h2>
       <div class="ref" id="refId"></div>
       <p>Thanks, <span id="doneName"></span>. A signed PDF copy is on its way to <strong id="doneEmail"></strong>.</p>
       <p>Haven't booked a drop-off time yet? Grab one below.</p>
       <div class="actions">
-        <a class="btn" href="https://calendly.com/bluffroadbikeco" target="_blank" rel="noopener" style="text-decoration:none">Book Drop-off</a>
-        <a class="btn secondary" href="/" style="text-decoration:none">Back to Home</a>
+        <a class="btn btn-gold" href="https://calendly.com/bluffroadbikeco" target="_blank" rel="noopener">Book a drop-off</a>
+        <a class="btn btn-line" href="/">Back to home</a>
       </div>
     </div>
   </div>
 </main>
+</div>
 
-<footer>
-  <strong>Bluff Road Bike Co LLC</strong>
-  Greenwood, Indiana &middot; bluffroadbikeco.com
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div>
+        <a class="brand" href="/"><img src="bison.png" alt="" width="22" height="50"><span>Bluff Road Bike Co</span></a>
+        <p>Bike repair and bicycle maintenance in Greenwood, Indiana, serving Johnson County and south Indianapolis.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="/waiver">Service waiver</a></li>
+          <li><a href="https://g.page/r/CeCDeERRsHcWEBM/review" target="_blank" rel="noopener">Google reviews</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <a class="herdco-footer" href="https://herdcoindy.com/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;box-sizing:border-box;width:100%;flex:1 0 100%;margin:18px auto 0;padding:0 12px 12px;text-decoration:none;font-size:13px;line-height:1.4;color:rgba(245,240,228,.55);text-align:center"><span aria-hidden="true" style="display:block;width:46px;height:30px;background-color:currentColor;-webkit-mask:url(data:image/png;base64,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) center/contain no-repeat;mask:url(data:image/png;base64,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) center/contain no-repeat"></span><span>&copy; 2026 Herd Co Indy LLC · Greenwood / Indianapolis, Indiana</span></a>
+  </div>
 </footer>
 
 <script>
@@ -431,14 +499,23 @@
       $('doneEmail').textContent = payload.email;
       $('waiver-form-area').style.display = 'none';
       $('done').classList.add('show');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      $('done').scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (typeof gtag === 'function') gtag('event', 'waiver_signed', { style: payload.style });
     } catch (err) {
       fail('Could not submit: ' + err.message + ' Please try again, or text (317) 721-7339.');
-      btn.disabled = false; btn.textContent = 'Sign Agreement';
+      btn.disabled = false; btn.textContent = 'Sign agreement';
     }
   });
 })();
+</script>
+<script>
+  (() => {
+    const menuBtn = document.getElementById('menu-btn'), drawer = document.getElementById('drawer');
+    const setMenu = open => { drawer.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+    menuBtn.addEventListener('click', () => setMenu(!drawer.classList.contains('open')));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  })();
 </script>
 </body>
 </html>
