@@ -23,6 +23,18 @@ The marketing site and back-office for Bluff Road Bike Co, a bike repair shop. I
 
 Every page carries the Herd Co footer (bison icon plus "© 2026 Herd Co Indy LLC · Greenwood / Indianapolis, Indiana"). On the public pages it is one long inline-styled `<a class="herdco-footer">` with a base64 mask image. Copy it as-is when adding a page. The public pages also load GA4 (`G-XMMHBSPBHL`). New indexable pages need adding to `sitemap.xml`.
 
+## Logo assets
+
+All logo files come from the Bluff Road Bike Co logo kit (vector, traced from the original logo). Colors: navy #021328, gold #E9BD37, crimson #A70D37.
+
+- `mark.svg` / `mark.png`: bison with the star ring, gold and crimson, transparent (home hero, About page).
+- `bison.svg` / `bison.png`: gold bison only (nav and footer brand).
+- `logo-light.svg`: full stacked logo in navy and crimson for light backgrounds (admin login).
+- `logo.png`: full stacked logo on navy (structured-data logo).
+- `og-image.png`: 1200x630 link-preview image.
+- `bison-circle.png`: gold bison in a navy circle (chart centers, waiver letterhead, admin header).
+- `favicon.ico`, `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `admin/icon-*.png`: browser and home-screen icons.
+
 ## Backend architecture
 
 `config.js` sets `window.BRBC.api`, the one Apps Script `/exec` URL shared by `waiver.html`, `admin/index.html` (loaded as `../config.js`), and `about.html`.
