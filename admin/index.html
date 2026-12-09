@@ -194,7 +194,7 @@
   footer.hc a{color:var(--muted);text-decoration:none}
 
   /* ── Shark Tank pitch ── */
-  .pitch{background:var(--navy);color:var(--cream);border-radius:18px;padding:18px 16px 16px;margin-bottom:18px;border-top:4px solid var(--crimson)}
+  .pitch{background:var(--navy);color:var(--cream);border-radius:18px;padding:18px 16px 16px;margin-top:18px;border-top:4px solid var(--crimson)}
   .pitch-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .pitch-head h2{color:var(--gold);font-size:1.9rem}
   .pitch-head .kick{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:rgba(245,240,228,.6)}
@@ -280,7 +280,6 @@
 
     <!-- DASHBOARD -->
     <div id="view-dash" class="hidden">
-      <div id="pitch"></div>
       <div class="filters">
         <div class="seg" id="rangeSeg">
           <button data-r="all" class="on">All time</button>
@@ -340,6 +339,7 @@
         <table class="mini"><thead><tr><th>Customer</th><th class="n">Bikes</th><th class="n">Visits</th><th class="n">Last seen</th></tr></thead><tbody id="regulars"></tbody></table>
         <div class="muted small" style="margin-top:8px">Top repeat customers. A visit is a different drop-off day.</div>
       </div>
+      <div id="pitch"></div>
     </div>
 
     <!-- BIKES -->
