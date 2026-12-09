@@ -192,6 +192,46 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer.hc{text-align:center;padding:24px 10px 8px;font-size:.8rem;color:var(--muted)}
   footer.hc a{color:var(--muted);text-decoration:none}
+
+  /* ── Shark Tank pitch ── */
+  .pitch{background:var(--navy);color:var(--cream);border-radius:18px;padding:18px 16px 16px;margin-bottom:18px;border-top:4px solid var(--crimson)}
+  .pitch-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .pitch-head h2{color:var(--gold);font-size:1.9rem}
+  .pitch-head .kick{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:rgba(245,240,228,.6)}
+  .pitch .btn.ghost{color:var(--cream);border-color:rgba(245,240,228,.3);min-height:38px;padding:7px 14px}
+  .pitch .btn.ghost:hover{background:rgba(255,255,255,.08)}
+  .pitch-line{font-size:1.02rem;line-height:1.55;margin:12px 0 14px;color:rgba(245,240,228,.92);max-width:860px}
+  .pitch-line b{color:var(--gold);font-weight:600}
+  .ask{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(233,189,55,.1);border:1.5px solid rgba(233,189,55,.45);border-radius:14px;padding:12px 14px}
+  .ask .big{font-family:"Bebas Neue",sans-serif;font-size:2rem;letter-spacing:.03em;color:var(--gold);line-height:1}
+  .ask .big small{font-size:1.1rem;color:var(--cream);margin:0 4px}
+  .ask .meta{font-size:.9rem;color:rgba(245,240,228,.8)}
+  .ask .info{margin-left:auto}
+  .ask-form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+  @media (min-width:700px){ .ask-form{grid-template-columns:repeat(4,1fr) auto} }
+  .ask-form label{display:flex;flex-direction:column;gap:4px;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:rgba(245,240,228,.7)}
+  .ask-form input{padding:10px 11px;border-radius:10px;border:1.5px solid rgba(245,240,228,.25);background:rgba(255,255,255,.06);color:var(--cream);font-size:1rem;font-family:Barlow,sans-serif;letter-spacing:0;text-transform:none;font-weight:500}
+  .ask-form input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .ask-form .btn{align-self:end}
+  .pgroup{margin-top:16px}
+  .pgroup > .label{color:rgba(245,240,228,.55);margin-bottom:8px;display:block}
+  .ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media (min-width:700px){ .ptiles{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .ptile{background:rgba(255,255,255,.05);border:1px solid rgba(245,240,228,.12);border-radius:12px;padding:10px 12px;min-width:0}
+  .ptile .ptl{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;color:rgba(245,240,228,.7)}
+  .ptile .pv{font-family:"Bebas Neue",sans-serif;font-size:2rem;line-height:1;color:var(--cream);margin-top:5px;letter-spacing:.02em}
+  .ptile.key .pv{color:var(--gold)}
+  .ptile .pv .txt{font-size:1.35rem;line-height:1.15;display:block}
+  .ptile .ps{font-size:.8rem;color:rgba(245,240,228,.65);margin-top:3px}
+  .ptile .ps .up{color:#7fd19c} .ptile .ps .down{color:#ff8fa6}
+  .info{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(245,240,228,.45);background:transparent;color:rgba(245,240,228,.85);font:700 .78rem/1 Georgia,serif;font-style:italic;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;position:relative}
+  .info::after{content:"";position:absolute;inset:-11px}
+  .info:hover,.info[aria-expanded=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  .info:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .tip-pop{position:fixed;z-index:80;display:none;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 14px 40px rgba(2,19,40,.35);padding:12px 14px;font-size:.88rem;line-height:1.45;border-top:3px solid var(--gold);max-height:70vh;overflow:auto}
+  .tip-pop b.t{display:block;font-family:"Bebas Neue",sans-serif;font-size:1.25rem;letter-spacing:.04em;color:var(--navy);font-weight:400;margin-bottom:2px}
+  .tip-pop p{margin:6px 0 0}
+  .tip-pop .tk{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:var(--crimson);margin-bottom:1px}
 </style>
 </head>
 <body>
@@ -240,6 +280,7 @@
 
     <!-- DASHBOARD -->
     <div id="view-dash" class="hidden">
+      <div id="pitch"></div>
       <div class="filters">
         <div class="seg" id="rangeSeg">
           <button data-r="all" class="on">All time</button>
@@ -537,6 +578,7 @@ document.querySelectorAll('nav.tabs button').forEach(function(b){
 function kpi(label, v, s, hero){ return '<div class="kpi' + (hero?' hero':'') + '"><div class="label">' + label + '</div><div class="v">' + v + '</div>' + (s?'<div class="s">'+s+'</div>':'') + '</div>'; }
 
 function renderDash(){
+  renderPitch();
   var all = S.bikes.filter(function(b){ return b.date; });
   var list = all.filter(inRange);
   var thisM = mKey(S.today);
@@ -604,6 +646,289 @@ function renderDash(){
   renderCombos(list);
   renderRegulars(list);
 }
+
+
+/* ───────── Shark Tank pitch ───────── */
+var PITCH_KEY = 'brbcPitch';
+var TIPS = {};
+function pitchGet(){ try{ return JSON.parse(localStorage.getItem(PITCH_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function pitchSet(o){ try{ localStorage.setItem(PITCH_KEY, JSON.stringify(o)); }catch(e){} }
+function pnum(v){ var n = parseFloat(String(v == null ? '' : v).replace(/[$,%\s]/g, '')); return isNaN(n) ? null : n; }
+function mshort(n){ var a = Math.abs(n), s = n < 0 ? '−$' : '$'; if (a >= 1e6) return s + (a/1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M'; if (a >= 1e4) return s + Math.round(a/1e3) + 'K'; return s + Math.round(a).toLocaleString('en-US'); }
+function mult(n){ return (n >= 10 ? Math.round(n) : n.toFixed(1).replace(/\.0$/, '')) + '×'; }
+function yrsFmt(n){ return (n >= 10 ? Math.round(n).toLocaleString('en-US') : n.toFixed(1).replace(/\.0$/, '')) + ' yrs'; }
+function pctf(n){ return Math.round(n * 100) + '%'; }
+function plural(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }
+function tipHtml(title, t){
+  return '<b class="t">' + title + '</b>' + (t.what ? '<p>' + t.what + '</p>' : '') +
+    (t.how ? '<p><span class="tk">How it’s figured</span>' + t.how + '</p>' : '') +
+    (t.why ? '<p><span class="tk">Why the Sharks ask</span>' + t.why + '</p>' : '');
+}
+function infoBtn(key, label){ return '<button type="button" class="info" data-tip="' + key + '" aria-label="About ' + label + '" aria-expanded="false">i</button>'; }
+function ptile(key, label, value, sub, tip, isKey){
+  TIPS[key] = tipHtml(label, tip);
+  return '<div class="ptile' + (isKey ? ' key' : '') + '"><div class="ptl"><span>' + label + '</span>' + infoBtn(key, label) + '</div>' +
+    '<div class="pv">' + value + '</div>' + (sub ? '<div class="ps">' + sub + '</div>' : '') + '</div>';
+}
+function pgroup(title, tiles){ return '<div class="pgroup"><span class="label">' + title + '</span><div class="ptiles">' + tiles + '</div></div>'; }
+
+function renderPitch(){
+  TIPS = {};
+  var box = $('pitch');
+  var bikes = S.bikes.filter(function(b){ return b.date; }).sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+  if (!bikes.length){ box.innerHTML = ''; return; }
+  var P = pitchGet();
+  var today = S.today, thisM = mKey(today), yr = today.slice(0,4), mNum = +today.slice(5,7);
+  var amt = function(b){ return b.charged === '' || b.charged == null ? 0 : (Number(b.charged) || 0); };
+  var has = function(b){ return b.charged !== '' && b.charged != null; };
+  var salesOf = function(l){ return l.reduce(function(t,b){ return t + amt(b); }, 0); };
+
+  var first = bikes[0].date, firstM = mKey(first);
+  var allMonths = monthRange(firstM, thisM), monthsOpen = allMonths.length;
+  var full = allMonths.filter(function(k){ return k < thisM; });
+  var byM = {}; bikes.forEach(function(b){ var k = mKey(b.date); byM[k] = (byM[k] || 0) + amt(b); });
+  var sumM = function(keys){ return keys.reduce(function(t,k){ return t + (byM[k] || 0); }, 0); };
+
+  // sales
+  var life = salesOf(bikes);
+  var cut = parseYmd(today); cut.setFullYear(cut.getFullYear() - 1); var cutS = ymd(cut);
+  var ttm = salesOf(bikes.filter(function(b){ return b.date > cutS; }));
+  var ytd = salesOf(bikes.filter(function(b){ return b.date.slice(0,4) === yr; }));
+  var lyEnd = (+yr - 1) + today.slice(4);
+  var lyL = bikes.filter(function(b){ return b.date.slice(0,4) === String(+yr - 1) && b.date <= lyEnd; });
+  var ly = salesOf(lyL);
+  var last3 = full.slice(-3), prev3 = full.slice(-6, -3), runM = full.slice(-12);
+  var runAvg = runM.length ? sumM(runM) / runM.length : (byM[thisM] || 0);
+  var runRate = runAvg * 12;
+  var s3 = sumM(last3), p3 = sumM(prev3);
+  var growth = prev3.length === 3 && p3 > 0 ? (s3 - p3) / p3 : null;
+  var lastFull = full[full.length - 1], prevFull = full[full.length - 2];
+
+  // profit (Months tab)
+  var pl = S.monthly.filter(function(m){ return m.pl !== '' && m.pl != null && !isNaN(Number(m.pl)); }).sort(function(a,b){ return a.month < b.month ? -1 : 1; });
+  var plSum = pl.reduce(function(t,m){ return t + Number(m.pl); }, 0);
+  var plSales = pl.reduce(function(t,m){ return t + (byM[m.month] || 0); }, 0);
+  var margin = plSales > 0 ? plSum / plSales : null;
+  var expenses = plSales - plSum;
+  var winners = pl.filter(function(m){ return Number(m.pl) > 0; }).length;
+  var plFull = pl.filter(function(m){ return m.month < thisM; }).slice(-12);
+  var profitRun = plFull.length ? plFull.reduce(function(t,m){ return t + Number(m.pl); }, 0) / plFull.length * 12 : null;
+  var cutM = mKey(cutS);
+  var plTTM = pl.filter(function(m){ return m.month > cutM; }).reduce(function(t,m){ return t + Number(m.pl); }, 0);
+  var annualProfit = monthsOpen >= 12 ? plTTM : profitRun;
+
+  // customers
+  var cust = {};
+  bikes.forEach(function(b){ var k = custKey(b.customer); if (!k) return; var c = cust[k] || (cust[k] = { days:{}, sales:0 }); c.days[b.date] = 1; c.sales += amt(b); });
+  var ck = Object.keys(cust), custN = ck.length;
+  var rep = ck.filter(function(k){ return Object.keys(cust[k].days).length > 1; });
+  var repeatPct = custN ? rep.length / custN : 0;
+  var repSales = rep.reduce(function(t,k){ return t + cust[k].sales; }, 0);
+  var ltv = custN ? life / custN : 0;
+  var paid = bikes.filter(function(b){ return amt(b) > 0; });
+  var avgTicket = paid.length ? salesOf(paid) / paid.length : 0;
+  var comped = bikes.filter(function(b){ return has(b) && amt(b) === 0; }).length;
+  var missing = bikes.filter(function(b){ return !has(b); }).length;
+  var mkt = pnum(P.mkt);
+  var cac = mkt != null && custN ? mkt / custN : null;
+
+  // the ask
+  var ask = pnum(P.ask), eq = pnum(P.eq);
+  var val = ask && eq ? ask / (eq / 100) : null;
+  var salesBase = monthsOpen >= 12 ? ttm : runRate;
+  var salesBaseName = monthsOpen >= 12 ? 'trailing-12-month sales' : 'annual run rate';
+  var yrsTxt = monthsOpen >= 12 ? Math.floor(monthsOpen / 12) + (monthsOpen >= 24 ? ' years' : ' year') : plural(monthsOpen, 'month');
+
+  // the 30-second pitch
+  var line = 'Bluff Road Bike Co is a home-based bike repair shop in Greenwood, Indiana. ' +
+    'In <b>' + yrsTxt + '</b> we’ve serviced <b>' + bikes.length + ' bikes</b> for <b>' + custN + ' customers</b> and done <b>' + money(life) + '</b> in sales' +
+    (pl.length ? ', profitable <b>' + winners + ' of ' + pl.length + ' months</b>' : '') + '. ' +
+    (repeatPct >= 0.15 ? '<b>' + pctf(repeatPct) + '</b> of our customers have already come back. ' : '') +
+    (runRate ? 'We’re running at <b>' + mshort(runRate) + '</b> a year. ' : '') +
+    (val ? 'We’re asking <b>' + mshort(ask) + ' for ' + eq + '%</b> of the company.' : '');
+
+  var editing = !!box.dataset.editing;
+  var askHtml = '<div class="ask">' +
+    (val ? '<div><div class="big">' + mshort(ask) + '<small>for</small>' + eq + '%</div><div class="meta">Values the shop at <b>' + mshort(val) + '</b>' + (salesBase ? ' · ' + mult(val / salesBase) + ' ' + salesBaseName : '') + '</div></div>'
+         : '<div><div class="big" style="font-size:1.5rem">Set your ask</div><div class="meta">How much you’d ask for, and for what % of the shop. Tap Edit.</div></div>') +
+    infoBtn('ask', 'the ask') + '</div>';
+  TIPS.ask = tipHtml('The ask', {
+    what: 'The money you want from a Shark and the share of the company you’d give for it, e.g. “$20,000 for 10%.”',
+    how: 'Ask ÷ equity % = the valuation you’re claiming.' + (val ? ' Here: ' + money(ask) + ' ÷ ' + eq + '% = ' + money(Math.round(val)) + '.' : ' Set both numbers with Edit; they’re saved on this device.'),
+    why: 'It’s the first thing they compare to your numbers. If the valuation is many times your sales or profit, expect them to push back.'
+  });
+
+  var form = editing ? '<form class="ask-form" id="askForm">' +
+    '<label>Ask ($)<input id="pAsk" inputmode="decimal" value="' + esc(P.ask || '') + '" placeholder="20000"></label>' +
+    '<label>Equity (%)<input id="pEq" inputmode="decimal" value="' + esc(P.eq || '') + '" placeholder="10"></label>' +
+    '<label>Marketing spent to date ($)<input id="pMkt" inputmode="decimal" value="' + esc(P.mkt == null ? '' : P.mkt) + '" placeholder="0"></label>' +
+    '<label>Who owns it<input id="pOwn" value="' + esc(P.own || 'Levi 100%') + '"></label>' +
+    '<button class="btn gold" type="submit">Save</button></form>' : '';
+
+  // tiles
+  var sales = '';
+  sales += ptile('life', 'Lifetime sales', money(life), 'since ' + MONTHS[+first.slice(5,7) - 1] + ' ' + first.slice(0,4), {
+    what: 'Every dollar charged for every bike since the first one on ' + first + '.',
+    how: 'Sum of the Charged amount on all ' + bikes.length + ' bikes.' + (missing ? ' ' + plural(missing, 'bike') + ' have no amount logged yet, so this is a little low.' : '') + (comped ? ' ' + plural(comped, 'bike') + ' were logged at $0.' : ''),
+    why: '“What are your sales?” is almost always the first question. Lifetime sales show how much the market has actually paid you.'
+  }, true);
+  if (monthsOpen >= 12){
+    sales += ptile('ttm', 'Last 12 months', money(ttm), 'trailing 12 months', {
+      what: 'Sales from ' + cutS + ' through today.',
+      how: 'Sum of Charged for bikes dated in the last 365 days.',
+      why: 'Sharks value a business off its most recent full year, not its best month.'
+    });
+  }
+  var ytdSub = lyL.length ? (ly ? '<span class="' + (ytd >= ly ? 'up' : 'down') + '">' + (ytd >= ly ? '▲ ' : '▼ ') + pctf(Math.abs(ytd - ly) / ly) + '</span> vs ' + money(ly) + ' same time last year' : '') : (yr === first.slice(0,4) ? 'first year open' : '');
+  sales += ptile('ytd', yr + ' sales', money(ytd), ytdSub, {
+    what: 'Sales so far this calendar year (Jan 1 to today).',
+    how: 'Sum of Charged for bikes dated in ' + yr + '.' + (lyL.length ? ' Compared with the same Jan 1–' + today.slice(5) + ' window last year.' : ' There’s no prior year to compare against yet.'),
+    why: '“What will you do this year?” They want to know if you’re growing year over year.'
+  });
+  sales += ptile('run', 'Annual run rate', money(Math.round(runRate)), money(Math.round(runAvg)) + '/mo avg, ' + plural(runM.length || 1, 'full month'), {
+    what: 'Where yearly sales land if the last few months keep pace. This is your forward-looking “projection.”',
+    how: 'Average monthly sales over the last ' + plural(runM.length || 1, 'complete month') + ' (' + (runM.length ? runM.map(function(k){ return mLabel(k) + ' ' + money(byM[k] || 0); }).join(', ') : 'this month so far') + ') × 12. Using up to a full year of months smooths out the summer rush and winter slowdown.',
+    why: 'When a business is young, Sharks judge the valuation against your run rate instead of past sales.'
+  });
+  var gSub = growth != null ? 'last 3 mo vs prior 3' : (lastFull && prevFull ? mLabel(lastFull) + ' vs ' + mLabel(prevFull) : 'need 2 full months');
+  var gVal = growth != null ? growth : (lastFull && prevFull && byM[prevFull] ? ((byM[lastFull] || 0) - byM[prevFull]) / byM[prevFull] : null);
+  sales += ptile('growth', 'Growth', gVal == null ? '—' : (gVal >= 0 ? '+' : '−') + pctf(Math.abs(gVal)), gSub, {
+    what: 'How fast sales are rising or falling.',
+    how: (growth != null ? 'Sales in the last 3 complete months (' + money(s3) + ') vs the 3 before that (' + money(p3) + ').' : 'Last complete month vs the month before (need 6 full months for the 3-vs-3 comparison).') + ' Bike work is seasonal, so until there’s a full year, fall vs summer will look like a drop. Once you have 13+ months, compare to the same months last year.',
+    why: 'Growth is what makes a Shark pay a higher multiple. Flat sales get valued like a job; growing sales get valued like a business.'
+  });
+
+  var prof = '';
+  prof += ptile('profit', 'Net profit', pl.length ? money(Math.round(plSum)) : '—', pl.length ? 'over ' + plural(pl.length, 'month') + ' entered' : 'enter P/L on the Months tab', {
+    what: 'What’s left after paying for parts, tools, supplies, and every other cost: the bottom line.',
+    how: 'Sum of the Profit/Loss amounts on the Months tab' + (pl.length ? ' (' + pl.map(function(m){ return mLabel(m.month) + ' ' + money(m.pl); }).join(', ') + ').' : '.') ,
+    why: '“Are you profitable?” Sales are vanity, profit is sanity. This is the number they actually invest in.'
+  }, true);
+  prof += ptile('margin', 'Net margin', margin == null ? '—' : pctf(margin), margin == null ? '' : 'profit ÷ sales', {
+    what: 'How many cents of every sales dollar you keep as profit.',
+    how: margin == null ? 'Needs P/L entered for months with sales.' : money(plSum) + ' profit ÷ ' + money(plSales) + ' in sales for the same ' + plural(pl.length, 'month') + '.',
+    why: 'Margin tells them whether growth makes money or just makes work. A high margin means each new bike adds real profit.'
+  });
+  prof += ptile('costs', 'Costs', pl.length ? money(Math.round(expenses)) : '—', pl.length ? 'parts, tools, supplies' : '', {
+    what: 'Everything the shop spent to produce those sales.',
+    how: 'Sales minus profit for the months with P/L entered: ' + money(plSales) + ' − ' + money(plSum) + '.' + (pl.length && pl[0].pl < 0 ? ' Includes the startup month (' + mLabel(pl[0].month) + ', ' + money(pl[0].pl) + ').' : ''),
+    why: 'They want to see where the money goes, and whether costs are one-time setup or recurring.'
+  });
+  prof += ptile('profitable', 'Profitable months', pl.length ? winners + ' of ' + pl.length : '—', pl.length ? 'annualized ' + (annualProfit != null ? money(Math.round(annualProfit)) : '—') : '', {
+    what: 'How consistent the profit is.',
+    how: 'Months on the Months tab with a positive P/L. “Annualized” is the average P/L of the last ' + plural(plFull.length || 0, 'complete month') + ' × 12, startup months included' + (monthsOpen >= 12 ? ' (or trailing-12 P/L once the shop is a year old).' : '.'),
+    why: 'One great month doesn’t impress them. Steady profit month after month does.'
+  });
+
+  var cus = '';
+  cus += ptile('cust', 'Customers', custN, plural(bikes.length, 'bike') + ' serviced', {
+    what: 'Unique people who’ve brought in a bike.',
+    how: 'Distinct customer names on the bike list (bikes with no name aren’t counted).',
+    why: 'Proves real demand: it isn’t just friends and family.'
+  });
+  cus += ptile('repeat', 'Repeat rate', custN ? pctf(repeatPct) : '—', rep.length ? plural(rep.length, 'customer') + ' came back · ' + pctf(life ? repSales / life : 0) + ' of sales' : '', {
+    what: 'Share of customers who came back on a different day.',
+    how: rep.length + ' of ' + custN + ' customers have bikes on more than one date. Those repeat customers account for ' + money(repSales) + ' of sales.',
+    why: 'Repeat business means customers like you and you don’t have to pay to win every sale.'
+  });
+  cus += ptile('ticket', 'Avg ticket', money(Math.round(avgTicket)), 'per paid bike', {
+    what: 'What a typical paying job brings in.',
+    how: money(salesOf(paid)) + ' ÷ ' + plural(paid.length, 'paid bike') + ' (bikes charged $0 are left out' + (comped ? ': ' + comped + ' of them' : '') + ').',
+    why: 'Average sale size × volume = sales. They’ll ask how you raise either one.'
+  });
+  cus += ptile('ltv', 'Lifetime value', money(Math.round(ltv)), 'sales per customer so far', {
+    what: 'Customer lifetime value (LTV): how much an average customer has spent with you.',
+    how: money(life) + ' in sales ÷ ' + custN + ' customers. It grows as repeat customers come back.',
+    why: 'Compared against what it costs to get a customer (CAC). LTV well above CAC means growth pays for itself.'
+  });
+  cus += ptile('cac', 'Cost to get a customer', cac == null ? '—' : money(Math.round(cac * 100) / 100), cac == null ? 'add marketing spend in Edit' : 'CAC · ' + money(mkt) + ' ÷ ' + custN, {
+    what: 'Customer acquisition cost (CAC): marketing dollars spent per customer won.',
+    how: cac == null ? 'Enter your total marketing spend to date with Edit (ads, flyers, sponsorships, swag). It’s divided by ' + custN + ' customers.' : money(mkt) + ' marketing ÷ ' + custN + ' customers.',
+    why: 'One of the Sharks’ favorite questions. A tiny CAC from word of mouth is a strong answer.'
+  });
+  cus += ptile('ltvcac', 'LTV : CAC', cac ? (ltv / cac).toFixed(1) + ' : 1' : (cac === 0 ? '∞' : '—'), cac === 0 ? 'no marketing spend' : (cac ? (ltv / cac >= 3 ? 'healthy' : 'thin') : ''), {
+    what: 'How many dollars a customer brings in for every dollar spent getting them.',
+    how: cac ? money(Math.round(ltv)) + ' LTV ÷ ' + money(Math.round(cac * 100) / 100) + ' CAC.' : 'Needs marketing spend (Edit).',
+    why: 'A common rule of thumb is 3 : 1 or better. Below that, marketing loses money.'
+  });
+  cus += ptile('perMo', 'Bikes / month', (bikes.length / monthsOpen).toFixed(1), 'avg over ' + plural(monthsOpen, 'month'), {
+    what: 'Volume: how many jobs the shop handles in a typical month.',
+    how: bikes.length + ' bikes ÷ ' + monthsOpen + ' months open (' + mLabel(firstM) + ' to ' + mLabel(thisM) + ').',
+    why: 'Shows capacity. They’ll ask how many more you could do, and what it takes to get there.'
+  });
+  cus += ptile('own', 'Ownership', '<span class="txt">' + esc(P.own || 'Levi 100%') + '</span>', 'before the deal', {
+    what: 'Who owns the company today.',
+    how: 'Set with Edit.' + (val ? ' After the deal you’d keep ' + (100 - eq) + '% of what you own now.' : ''),
+    why: 'They’ll ask who else has equity, and whether you’ve taken outside money before.'
+  });
+
+  var vals = '';
+  vals += ptile('val', 'Valuation', val ? mshort(val) : '—', val ? mshort(ask) + ' ÷ ' + eq + '%' : 'set your ask', {
+    what: 'What your ask says the whole company is worth.',
+    how: val ? money(ask) + ' ÷ ' + eq + '% = ' + money(Math.round(val)) + '.' : 'Ask ÷ equity %. Set both with Edit.',
+    why: 'They’ll immediately check this against your sales and profit (the two multiples next to it).'
+  }, true);
+  vals += ptile('xSales', '× Sales', val && salesBase ? mult(val / salesBase) : '—', salesBaseName, {
+    what: 'Valuation as a multiple of yearly sales.',
+    how: val && salesBase ? mshort(val) + ' ÷ ' + money(Math.round(salesBase)) + ' ' + salesBaseName + '.' : 'Needs an ask and sales.',
+    why: '“So you’re valuing the company at ' + (val && salesBase ? mult(val / salesBase) : 'X times') + ' sales?” A lower multiple is easier to defend.'
+  });
+  vals += ptile('xProfit', '× Profit', val && annualProfit > 0 ? mult(val / annualProfit) : '—', annualProfit > 0 ? 'annualized profit ' + mshort(annualProfit) : 'needs positive profit', {
+    what: 'Valuation as a multiple of yearly profit (a “price to earnings” multiple).',
+    how: val && annualProfit > 0 ? mshort(val) + ' ÷ ' + money(Math.round(annualProfit)) + ' annualized profit.' : 'Needs an ask and positive annualized profit.',
+    why: 'This is the number Mr. Wonderful cares about. Small service businesses usually sell for a low multiple of profit, so a high one needs a strong growth story.'
+  });
+  vals += ptile('payback', 'Payback', val && annualProfit > 0 ? yrsFmt(ask / (annualProfit * eq / 100)) : '—', val ? 'for the Shark’s ' + eq + '%' : '', {
+    what: 'How long it would take the Shark to get their money back from their share of profit at today’s pace.',
+    how: val && annualProfit > 0 ? money(ask) + ' ÷ (' + money(Math.round(annualProfit)) + ' × ' + eq + '%).' : 'Needs an ask and positive annualized profit.',
+    why: 'Sharks think about when they’re paid back. Many offer royalties or debt when this number is long.'
+  });
+
+  box.innerHTML = '<div class="pitch">' +
+    '<div class="pitch-head"><div><div class="kick">How I’d pitch it in the Tank</div><h2>The Pitch</h2></div>' +
+    '<button class="btn ghost" type="button" id="askEdit">' + (editing ? 'Close' : 'Edit ask') + '</button></div>' +
+    '<p class="pitch-line">' + line + '</p>' + askHtml + form +
+    pgroup('Sales', sales) + pgroup('Profit', prof) + pgroup('Customers', cus) + pgroup('Valuation math', vals) +
+  '</div>';
+
+  $('askEdit').onclick = function(){ if (box.dataset.editing) delete box.dataset.editing; else box.dataset.editing = '1'; renderPitch(); if (box.dataset.editing) $('pAsk').focus(); };
+  var f = $('askForm');
+  if (f) f.onsubmit = function(e){
+    e.preventDefault();
+    pitchSet({ ask: $('pAsk').value.trim(), eq: $('pEq').value.trim(), mkt: $('pMkt').value.trim(), own: $('pOwn').value.trim() });
+    delete box.dataset.editing; renderPitch(); toast('Pitch saved on this device');
+  };
+}
+
+/* info-icon popovers: hover on desktop, tap on phones, focus for keyboard */
+var TIP = { el:null, owner:null };
+var canHover = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+function tipEl(){ if (!TIP.el){ TIP.el = document.createElement('div'); TIP.el.className = 'tip-pop'; TIP.el.id = 'tipPop'; TIP.el.setAttribute('role', 'tooltip'); document.body.appendChild(TIP.el); } return TIP.el; }
+function showTip(btn){
+  var e = tipEl(); if (TIP.owner && TIP.owner !== btn) TIP.owner.setAttribute('aria-expanded', 'false');
+  e.innerHTML = TIPS[btn.dataset.tip] || ''; e.style.display = 'block'; TIP.owner = btn;
+  btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-describedby', 'tipPop');
+  var r = btn.getBoundingClientRect(), w = Math.min(330, window.innerWidth - 24);
+  e.style.width = w + 'px';
+  e.style.left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12) + 'px';
+  var h = e.offsetHeight, top = r.bottom + 8;
+  if (top + h > window.innerHeight - 12 && r.top - h - 8 > 12) top = r.top - h - 8;
+  e.style.top = Math.max(12, top) + 'px';
+}
+function hideTip(){ if (TIP.el) TIP.el.style.display = 'none'; if (TIP.owner){ TIP.owner.setAttribute('aria-expanded', 'false'); TIP.owner.removeAttribute('aria-describedby'); } TIP.owner = null; }
+document.addEventListener('mouseover', function(e){ if (!canHover) return; var b = e.target.closest && e.target.closest('.info'); if (b) showTip(b); });
+document.addEventListener('mouseout', function(e){ if (!canHover) return; var b = e.target.closest && e.target.closest('.info'); if (b && TIP.owner === b && !(e.relatedTarget && b.contains(e.relatedTarget))) hideTip(); });
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('.info');
+  if (b){ e.preventDefault(); if (TIP.owner === b && !canHover) hideTip(); else showTip(b); return; }
+  if (!(e.target.closest && e.target.closest('.tip-pop'))) hideTip();
+});
+document.addEventListener('focusin', function(e){ if (e.target.classList && e.target.classList.contains('info') && e.target.matches(':focus-visible')) showTip(e.target); });
+document.addEventListener('focusout', function(e){ if (e.target === TIP.owner && canHover) hideTip(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hideTip(); });
+window.addEventListener('scroll', function(e){ if (TIP.el && (e.target === TIP.el || TIP.el.contains(e.target))) return; hideTip(); }, true);
+window.addEventListener('resize', hideTip);
+
 
 function baseOpts(){
   return {
